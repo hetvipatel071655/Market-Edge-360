@@ -1,0 +1,6 @@
+{
+  "name": "MarketEdge 360",
+  "description": "Multi-tenant marketing operations, SEO diagnostics, competitor intelligence, campaign ROI, and real-estate CRM workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

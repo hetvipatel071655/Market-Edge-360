@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — MarketEdge 360</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bbca6a3ac89dd43e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#682C00',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCE',
+        'light-on-tertiary-container': '#5A1B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#1A1B22',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DAD9E3',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FC',
+        'light-surface-container': '#EEEDF7',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E3E1EB',
+        'light-on-surface': '#1A1B22',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2F3037',
+        'light-inverse-on-surface': '#F1F0FA',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFA583',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131A',
+        'dark-on-background': '#E3E1EB',
+        'dark-surface': '#12131A',
+        'dark-surface-dim': '#12131A',
+        'dark-surface-bright': '#383940',
+        'dark-surface-container-lowest': '#0D0E14',
+        'dark-surface-container-low': '#1A1B22',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#33343C',
+        'dark-on-surface': '#E3E1EB',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E3E1EB',
+        'dark-inverse-on-surface': '#2F3037',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Fira+Code:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+
+  <div class="min-h-screen flex flex-col items-center justify-center p-gutter-md lg:p-gutter-xl">
+    <main class="w-full max-w-[420px] flex flex-col gap-gutter-lg">
+      <!-- Brand Header -->
+      <div class="flex items-center justify-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+        </div>
+        <span class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">MarketEdge 360</span>
+      </div>
+
+      <!-- Auth Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sign in to your workspace</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Access SEO diagnostics, competitor benchmarks, campaign ROI, and real-estate leads.
+          </p>
+        </header>
+
+        <!-- Mode Tabs: Sign In vs Accept Invite -->
+        <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+          <button type="button" id="tab-signin" onclick="switchAuthTab(&#39;signin&#39;)" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border border-light-outline-variant">
+            <span data-design-text-token="label-lg">Sign in</span>
+          </button>
+          <button type="button" id="tab-invite" onclick="switchAuthTab(&#39;invite&#39;)" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface">
+            <span data-design-text-token="label-lg">Accept invitation</span>
+          </button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="panel-signin" class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault(); window.location.href=&#39;../workspace-overview/WorkspaceOverview.html&#39;;">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="email" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Work email</label>
+            <input id="email" type="email" value="aarav.kulkarni@sahyadrirealty.in" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="password" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Password</label>
+              <a href="#reset" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Forgot password?</a>
+            </div>
+            <input id="password" type="password" value="••••••••••••" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Sign in to workspace</span>
+          </button>
+        </form>
+
+        <!-- Accept Invitation Form (Hidden by default) -->
+        <form id="panel-invite" class="hidden flex-col gap-gutter-md" onsubmit="event.preventDefault(); window.location.href=&#39;../workspace-overview/WorkspaceOverview.html&#39;;">
+          <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+            <p class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Workspace invitation</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sahyadri Realty — Nashik (TN-042) · Role: Marketing Executive</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="invite-code" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Invitation token</label>
+            <input id="invite-code" type="text" value="INV-2026-SAHYADRI-884" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="invite-pass" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Set password</label>
+            <input id="invite-pass" type="password" placeholder="Minimum 12 characters" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Accept &amp; join workspace</span>
+          </button>
+        </form>
+
+        <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Organization-isolated RBAC</span>
+          <a href="../workspace-overview/WorkspaceOverview.html" class="font-label text-label-sm text-light-primary hover:underline whitespace-nowrap" data-design-text-token="label-sm">Demo workspace →</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    function switchAuthTab(tab) {
+      var signinPanel = document.getElementById('panel-signin');
+      var invitePanel = document.getElementById('panel-invite');
+      var tabSignin = document.getElementById('tab-signin');
+      var tabInvite = document.getElementById('tab-invite');
+      if (tab === 'signin') {
+        signinPanel.classList.remove('hidden');
+        signinPanel.classList.add('flex');
+        invitePanel.classList.add('hidden');
+        invitePanel.classList.remove('flex');
+        tabSignin.className = 'px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border border-light-outline-variant';
+        tabInvite.className = 'px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface';
+      } else {
+        invitePanel.classList.remove('hidden');
+        invitePanel.classList.add('flex');
+        signinPanel.classList.add('hidden');
+        signinPanel.classList.remove('flex');
+        tabInvite.className = 'px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border border-light-outline-variant';
+        tabSignin.className = 'px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface';
+      }
+    }
+  </script>
+
+
+</body></html>
