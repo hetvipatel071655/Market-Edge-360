@@ -16,7 +16,7 @@ import { hashPassword, nowIstTimestamp, store, todayIstDate, verifyPassword } fr
 
 dotenv.config();
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 const revokedTokenIds = new Set<string>();
 
