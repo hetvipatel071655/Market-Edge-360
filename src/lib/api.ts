@@ -1,5 +1,15 @@
 import { WorkspaceSnapshot } from '../types';
 
+const RAW_API_BASE_URL = (import.meta.env?.VITE_API_BASE_URL ?? '').trim();
+const NORMALIZED_API_BASE_URL = RAW_API_BASE_URL
+  .replace(/\/+$/, '')
+  .replace(/\/api(?:\/v1)?$/i, '');
+
+export function buildApiUrl(path: string): string {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  return NORMALIZED_API_BASE_URL ? `${NORMALIZED_API_BASE_URL}${normalizedPath}` : normalizedPath;
+}
+
 let inMemoryToken: string | null = null;
 let activeTenantId: string = 'sahyadri';
 
@@ -37,14 +47,20 @@ async function apiRequest<T>(
     headers['X-Workspace-Id'] = tenantId;
   }
 
-  const res = await fetch(path, {
+  const res = await fetch(buildApiUrl(path), {
     ...options,
     headers,
   });
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(typeof data.error === 'string' ? data.error : `Request failed (${res.status})`);
+    const errMsg =
+      typeof data.error === 'string'
+        ? data.error
+        : typeof data.message === 'string'
+          ? data.message
+          : `Request failed (${res.status})`;
+    throw new Error(errMsg);
   }
   return data as T;
 }
