@@ -15,4 +15,5 @@
 - [x] Implement services, controllers, and routes for Real-Estate Properties & Leads CRM
 - [x] Implement services, controllers, and routes for Reports & Exports
 - [x] Add automated unit & integration tests (isolation, RBAC, ROI/ROAS, SEO, CRM)
-- [ ] P1/P2 enhancements (workspace creation API, user profile self-edit, SEO history diff API, CSV/PDF binary export endpoints, Phase 2/3 external integrations)
+- [x] Implement remaining P0/P1 APIs (workspace creation, profile update, team status, SEO history/compare, campaign query/revenue/export, property edit, lead assign/search, report CSV/JSON export, notifications)
+- [ ] P2 / future-phase enhancements (SWOT worksheet, advanced lead priority score, Google/Meta Ads integrations, optional Gemini AI summaries, email/S3 providers)
