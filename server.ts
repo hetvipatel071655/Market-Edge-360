@@ -9,6 +9,9 @@ import { logger } from './server/config/logger.ts';
 import { seedDatabaseIfEmpty } from './server/services/seedService.ts';
 
 async function startServer() {
+  if (env.isProduction && !env.hasExplicitMongoUri) {
+    logger.warn('MONGODB_URI is not set in production; falling back to default local URI');
+  }
   await connectDatabase(env.mongodbUri);
   await seedDatabaseIfEmpty();
 
@@ -28,7 +31,7 @@ async function startServer() {
       if (fs.existsSync(indexFile)) {
         res.sendFile(indexFile);
       } else {
-        res.status(404).send('Build output not found.');
+        res.status(200).json({ success: true, message: 'MarketEdge 360 API is running' });
       }
     });
   }

@@ -15,21 +15,34 @@ const sessionSecret = process.env.SESSION_SECRET?.trim() || (
     : crypto.createHash('sha256').update(`marketedge360-dev-${process.cwd()}`).digest('hex')
 );
 
+function parseOrigins(...rawValues: Array<string | undefined>): string[] {
+  const origins = new Set<string>();
+  for (const raw of rawValues) {
+    if (!raw) continue;
+    for (const item of raw.split(',')) {
+      const normalized = item.trim().replace(/\/+$/, '');
+      if (normalized) {
+        origins.add(normalized);
+      }
+    }
+  }
+  return Array.from(origins);
+}
+
 export const env = {
   nodeEnv,
   isProduction,
   isTest: nodeEnv === 'test',
   port: Number(process.env.PORT || 3000),
   mongodbUri: process.env.MONGODB_URI?.trim() || 'mongodb://127.0.0.1:27017/marketedge360',
+  hasExplicitMongoUri: Boolean(process.env.MONGODB_URI?.trim()),
   sessionSecret,
   enableDemoAuth:
     process.env.ENABLE_DEMO_AUTH != null
       ? process.env.ENABLE_DEMO_AUTH === 'true'
       : !isProduction,
   demoUserPassword: process.env.DEMO_USER_PASSWORD?.trim() || 'MarketEdge@2026',
-  corsOrigins: process.env.CORS_ORIGIN
-    ? process.env.CORS_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean)
-    : [],
+  corsOrigins: parseOrigins(process.env.CORS_ORIGIN, process.env.FRONTEND_URL),
   rateLimitWindowMs: Number(process.env.RATE_LIMIT_WINDOW_MS || 15 * 60 * 1000),
   rateLimitMax: Number(process.env.RATE_LIMIT_MAX || 300),
   authRateLimitMax: Number(process.env.AUTH_RATE_LIMIT_MAX || 30),

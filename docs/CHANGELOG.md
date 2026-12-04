@@ -2,6 +2,7 @@
 
 ## [2026-12-04]
 ### Added
+- Added `VITE_API_BASE_URL` normalization in [api.ts](file:///d:/MCA_40/MERNworkshop/zip/src/lib/api.ts), `FRONTEND_URL` allowlist support in [env.ts](file:///d:/MCA_40/MERNworkshop/zip/server/config/env.ts), explicit CORS preflight/methods/headers + `GET /health` in [app.ts](file:///d:/MCA_40/MERNworkshop/zip/server/app.ts).
 - Created [MEMORY.md](file:///d:/MCA_40/MERNworkshop/zip/docs/MEMORY.md) working memory checkpoint.
 - Added P0/P1 endpoints: `POST /api/workspaces`, `PATCH /api/auth/profile`, `PATCH /api/team/:memberId/status`, `PATCH /api/websites/:websiteId`, `GET /api/websites/:websiteId/audits`, `GET /api/websites/:websiteId/audits/compare`, `DELETE /api/websites/:websiteId/keywords/:keywordId`, `GET /api/campaigns`, `PATCH /api/campaigns/:campaignId/revenue`, `GET /api/campaigns/:campaignId/export`, `PATCH /api/properties/:propertyId`, `GET /api/leads`, `PATCH /api/leads/:leadId/assign`, `GET /api/reports/:reportId/export`, and `GET /api/notifications`.
 - Created `/docs` AI context documentation (`CONTEXT.md`, `REQUIREMENTS.md`, `ARCHITECTURE.md`, `API_CONTRACT.md`, `DATABASE.md`, `DECISIONS.md`, `BUSINESS_RULES.md`, `SECURITY.md`, `ERROR_HANDLING.md`, `VALIDATION.md`, `TESTING.md`, `DEPLOYMENT.md`, `CHANGELOG.md`, `TODO.md`).

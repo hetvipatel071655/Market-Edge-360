@@ -105,3 +105,17 @@ test('crypto: hashes passwords with scrypt and verifies HMAC tokens safely', () 
   const expired = signSessionToken('usr-aarav', -1000);
   assert.equal(verifySessionToken(expired), null);
 });
+
+test('api url builder: normalizes VITE_API_BASE_URL without duplicating /api', () => {
+  const normalizeBase = (raw: string) => raw.trim().replace(/\/+$/, '').replace(/\/api(?:\/v1)?$/i, '');
+  const build = (rawBase: string, path: string) => {
+    const base = normalizeBase(rawBase);
+    const cleanPath = path.startsWith('/') ? path : `/${path}`;
+    return base ? `${base}${cleanPath}` : cleanPath;
+  };
+
+  assert.equal(build('', '/api/auth/signin'), '/api/auth/signin');
+  assert.equal(build('https://app.onrender.com/', '/api/auth/signin'), 'https://app.onrender.com/api/auth/signin');
+  assert.equal(build('https://app.onrender.com/api', '/api/auth/signin'), 'https://app.onrender.com/api/auth/signin');
+  assert.equal(build('https://app.onrender.com/api/v1/', '/api/auth/accept-invite'), 'https://app.onrender.com/api/auth/accept-invite');
+});

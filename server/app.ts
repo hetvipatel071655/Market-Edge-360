@@ -16,20 +16,52 @@ export function createApiApp() {
     helmet({
       // Allow Vite inline scripts in development; enforce strict CSP in production
       contentSecurityPolicy: env.isProduction ? undefined : false,
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
     })
   );
-  app.use(
-    cors({
-      origin: env.corsOrigins.length > 0 ? env.corsOrigins : true,
-      credentials: true,
-    })
-  );
+
+  const corsOptions: cors.CorsOptions = {
+    origin(requestOrigin, callback) {
+      // Allow same-origin / server-to-server / curl requests with no Origin header
+      if (!requestOrigin) {
+        callback(null, true);
+        return;
+      }
+      const normalizedOrigin = requestOrigin.replace(/\/+$/, '');
+      if (env.corsOrigins.includes(normalizedOrigin)) {
+        callback(null, true);
+        return;
+      }
+      // In development/test, allow local origins when no explicit allowlist restricts them
+      if (!env.isProduction && env.corsOrigins.length === 0) {
+        callback(null, true);
+        return;
+      }
+      callback(null, false);
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Workspace-Id', 'X-Request-Id'],
+    optionsSuccessStatus: 204,
+  };
+
+  app.use(cors(corsOptions));
+  app.options('*', cors(corsOptions));
   app.use(express.json({ limit: '1mb' }));
   app.use(requestContextMiddleware);
+
+  app.get('/health', (_req: express.Request, res: express.Response) => {
+    const connected = isDatabaseConnected();
+    res.status(connected ? 200 : 503).json({
+      success: connected,
+      message: connected ? 'Backend is running' : 'Backend database connection unavailable',
+    });
+  });
 
   const healthHandler = (_req: express.Request, res: express.Response) => {
     const connected = isDatabaseConnected();
     res.status(connected ? 200 : 503).json({
+      success: connected,
       status: connected ? 'ok' : 'degraded',
       db: connected ? 'connected' : 'disconnected',
       service: 'MarketEdge 360 API',

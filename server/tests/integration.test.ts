@@ -5,7 +5,8 @@ import mongoose from 'mongoose';
 
 process.env.NODE_ENV = 'test';
 process.env.ENABLE_DEMO_AUTH = 'true';
-process.env.MONGODB_URI = 'mongodb://127.0.0.1:27017/marketedge360_test';
+process.env.MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/marketedge360_test';
+process.env.CORS_ORIGIN = 'https://market-edge-360.vercel.app';
 process.env.DEMO_USER_PASSWORD = 'MarketEdge@2026';
 
 const { createApiApp } = await import('../app.ts');
@@ -41,7 +42,7 @@ async function requestJson(
 }
 
 before(async () => {
-  await connectDatabase('mongodb://127.0.0.1:27017/marketedge360_test');
+  await connectDatabase(process.env.MONGODB_URI);
   await mongoose.connection.dropDatabase();
   await seedDatabaseIfEmpty();
 
@@ -67,7 +68,12 @@ after(async () => {
   await disconnectDatabase();
 });
 
-test('health endpoint returns ok and connected DB on /api and /api/v1', async () => {
+test('health endpoint returns ok and connected DB on /health, /api/health, and /api/v1/health', async () => {
+  const r0 = await requestJson('/health');
+  assert.equal(r0.status, 200);
+  assert.equal(r0.data.success, true);
+  assert.equal(r0.data.message, 'Backend is running');
+
   const r1 = await requestJson('/api/health');
   assert.equal(r1.status, 200);
   assert.equal(r1.data.status, 'ok');
@@ -78,7 +84,38 @@ test('health endpoint returns ok and connected DB on /api and /api/v1', async ()
   assert.equal(r2.data.status, 'ok');
 });
 
-test('auth: invalid credentials rejected, valid signin works, signout revokes token', async () => {
+test('CORS preflight allows configured frontend origin and rejects disallowed origins', async () => {
+  const allowed = await fetch(`${baseUrl}/api/auth/signin`, {
+    method: 'OPTIONS',
+    headers: {
+      Origin: 'https://market-edge-360.vercel.app',
+      'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': 'Content-Type, Authorization, X-Workspace-Id',
+    },
+  });
+  assert.equal(allowed.status, 204);
+  assert.equal(allowed.headers.get('access-control-allow-origin'), 'https://market-edge-360.vercel.app');
+  assert.equal(allowed.headers.get('access-control-allow-credentials'), 'true');
+  assert.ok(allowed.headers.get('access-control-allow-methods')?.includes('POST'));
+  assert.ok(allowed.headers.get('access-control-allow-headers')?.includes('Authorization'));
+
+  const disallowed = await fetch(`${baseUrl}/api/auth/signin`, {
+    method: 'OPTIONS',
+    headers: {
+      Origin: 'https://untrusted.example.com',
+      'Access-Control-Request-Method': 'POST',
+    },
+  });
+  assert.equal(disallowed.headers.get('access-control-allow-origin'), null);
+});
+
+test('auth: missing fields 400, invalid credentials 401, valid signin returns token without passwordHash, signout revokes', async () => {
+  const missing = await requestJson('/api/auth/signin', {
+    method: 'POST',
+    body: { email: '', password: '' },
+  });
+  assert.equal(missing.status, 400);
+
   const bad = await requestJson('/api/auth/signin', {
     method: 'POST',
     body: { email: 'aarav.kulkarni@sahyadrirealty.in', password: 'wrong-password' },
@@ -94,6 +131,19 @@ test('auth: invalid credentials rejected, valid signin works, signout revokes to
   assert.equal(ok.status, 200);
   const token = String(ok.data.token);
   assert.ok(token.length > 20);
+  assert.equal(JSON.stringify(ok.data).includes('passwordHash'), false);
+
+  // Duplicate team member invite returns 409
+  const dupInvite = await requestJson('/api/team/invite', {
+    method: 'POST',
+    token,
+    body: {
+      name: 'Aarav Kulkarni',
+      email: 'aarav.kulkarni@sahyadrirealty.in',
+      role: 'Workspace Admin',
+    },
+  });
+  assert.equal(dupInvite.status, 409);
 
   const out = await requestJson('/api/auth/signout', { method: 'POST', token, body: {} });
   assert.equal(out.status, 200);
