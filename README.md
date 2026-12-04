@@ -1,20 +1,44 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# MarketEdge 360
 
-# Run and deploy your AI Studio app
+Multi-tenant SaaS workspace for SEO diagnostics, competitor intelligence, campaign budget/ROI/ROAS tracking, and real-estate property & lead CRM.
 
-This contains everything you need to run your app locally.
+## Tech Stack
+- **MongoDB** (shared database + tenant-scoped shared collections via Mongoose)
+- **Express.js + TypeScript** (`server.ts` + layered `server/` modules)
+- **React.js + Vite + Tailwind CSS** (`src/`)
+- **Node.js** (`tsx`)
 
-View your app in AI Studio: https://ai.studio/apps/8306887b-0232-4fc2-af8b-6476769c503f
+## Requirements
+- Node.js 20+
+- MongoDB Server running locally or a `MONGODB_URI` connection string
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
+## Setup & Running Locally
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+   ```powershell
+   npm install
+   ```
+2. Copy environment configuration:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+   Update `MONGODB_URI` and `SESSION_SECRET` as needed (seed users default to `DEMO_USER_PASSWORD`, e.g. `MarketEdge@2026`).
+3. Start development server (Express API + Vite SPA on port `3000`):
+   ```powershell
+   npm run dev
+   ```
+
+## Testing & Verification
+```powershell
+npm run lint    # TypeScript type-check (tsc --noEmit)
+npm test        # Unit + MongoDB integration tests
+npm run build   # Production frontend build into dist/
+```
+
+## Project Structure
+- `server.ts` — Server bootstrapper (MongoDB connect, seed on empty DB, Express + Vite/static serving)
+- `server/` — Modular monolith (`config/`, `models/`, `repositories/`, `services/`, `controllers/`, `routes/`, `middlewares/`, `validators/`, `workers/`, `utils/`, `tests/`)
+- `src/` — React frontend
+- `docs/` — Architecture, API contract, database schema, security, validation, testing, and decision logs
+
+## Documentation
+See [docs/CONTEXT.md](docs/CONTEXT.md), [docs/API_CONTRACT.md](docs/API_CONTRACT.md), [docs/DATABASE.md](docs/DATABASE.md), and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
